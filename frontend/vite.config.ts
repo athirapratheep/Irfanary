@@ -6,5 +6,5 @@ import react from "@vitejs/plugin-react";
 // github.com/you/irfanary, base should be "/irfanary/".
 export default defineConfig({
   plugins: [react()],
-  base: "/irfanary/",
+  base: "/Irfanary/",
 });
