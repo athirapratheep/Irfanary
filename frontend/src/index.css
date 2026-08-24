@@ -1,0 +1,471 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap");
+
+:root {
+  --ink: #0a0a0a;
+  --ink-soft: #5c5c5c;
+  --paper: #ffffff;
+  --paper-dim: #ececec;
+  --marigold: #0a0a0a;
+  --stamp: #0a0a0a;
+  --sage: #6b6b6b;
+  --line: rgba(0, 0, 0, 0.16);
+
+  --font-display: "Fraunces", "Iowan Old Style", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--ink);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  min-height: 100%;
+  background: var(--ink);
+  background-image: radial-gradient(circle at 15% 0%, #2b2b2b 0%, var(--ink) 55%);
+}
+
+.sheet {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--marigold);
+  outline-offset: 2px;
+}
+
+/* ---------- Header ---------- */
+
+.masthead {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--paper);
+  margin-bottom: 40px;
+}
+
+.masthead .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.masthead h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(40px, 7vw, 64px);
+  margin: 0;
+  line-height: 0.95;
+}
+
+.masthead h1 em {
+  color: var(--paper);
+  font-style: italic;
+  border-bottom: 3px solid var(--paper);
+}
+
+.masthead p {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 46ch;
+  margin: 4px 0 0;
+}
+
+.typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--paper);
+  vertical-align: text-bottom;
+  animation: caret-blink 0.9s steps(1) infinite;
+}
+
+.typewriter-done .typewriter-cursor {
+  display: none;
+}
+
+@keyframes caret-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .typewriter-cursor {
+    animation: none;
+    display: none;
+  }
+}
+
+/* ---------- Search ---------- */
+
+.search-wrap {
+  background: var(--paper);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  margin-bottom: 32px;
+}
+
+.search-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 10px;
+}
+
+.search-input-row input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-display);
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.search-input-row input:focus {
+  outline: none;
+}
+
+.search-input-row .go-icon {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.live-preview {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--ink-soft);
+}
+
+.live-preview .headword {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--ink);
+}
+
+/* ---------- Word card ---------- */
+
+.word-card {
+  background: var(--paper);
+  border-radius: 16px;
+  padding: 26px 28px;
+  margin-bottom: 18px;
+  border: 1px solid var(--line);
+  position: relative;
+}
+
+.word-card .headword-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.word-card .headword {
+  font-family: var(--font-display);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.word-card .stamp {
+  color: var(--stamp);
+  display: inline-block;
+  transform: rotate(-2deg);
+  border: 2px solid var(--stamp);
+  border-radius: 6px;
+  padding: 0 6px;
+  letter-spacing: 0.02em;
+}
+
+.word-card .rest {
+  color: var(--ink);
+  font-style: italic;
+}
+
+.word-card .pos-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.word-card .edit-link {
+  margin-left: auto;
+  background: none;
+  border: none;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  cursor: pointer;
+  padding: 3px 6px;
+  text-decoration: underline;
+}
+
+.word-card .edit-link:hover {
+  color: var(--ink);
+}
+
+.word-card form label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.word-card form input,
+.word-card form textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  margin-bottom: 14px;
+  resize: vertical;
+}
+
+.word-card form textarea {
+  min-height: 80px;
+}
+
+.word-card form button {
+  border: none;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.word-card form button[type="submit"] {
+  background: var(--stamp);
+  color: var(--paper);
+}
+
+.word-card form .secondary-btn {
+  background: none;
+  border: 1px solid var(--ink-soft);
+  color: var(--ink-soft);
+}
+
+.word-card .source-word {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+.word-card .meaning {
+  margin-top: 14px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.word-card .meta {
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-soft);
+  opacity: 0.7;
+}
+
+/* ---------- Daily word ribbon ---------- */
+
+.daily-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+/* ---------- Section headers ---------- */
+
+.section-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: rgba(251, 243, 227, 0.55);
+  margin: 44px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: rgba(251, 243, 227, 0.18);
+}
+
+/* ---------- Submit form ---------- */
+
+.submit-card {
+  background: var(--paper-dim);
+  border: 1px dashed var(--ink-soft);
+  border-radius: 16px;
+  padding: 24px 26px;
+}
+
+.submit-card label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.submit-card input,
+.submit-card textarea {
+  width: 100%;
+  font-family: var(--font-body);
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  margin-bottom: 16px;
+  resize: vertical;
+}
+
+.submit-card textarea {
+  min-height: 90px;
+}
+
+.submit-card button {
+  background: var(--stamp);
+  color: var(--paper);
+  border: none;
+  border-radius: 999px;
+  padding: 11px 24px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.submit-card button:hover {
+  transform: translateY(-1px);
+}
+
+.submit-card button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+.form-status {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.form-status.error {
+  color: var(--stamp);
+}
+
+.form-status.success {
+  color: var(--sage);
+}
+
+.empty-state {
+  color: rgba(251, 243, 227, 0.6);
+  font-size: 14px;
+  font-family: var(--font-mono);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .submit-card button {
+    transition: none;
+  }
+}
+.pagination-actions {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.show-all-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 10px 6px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.show-all-btn:hover {
+  color: var(--paper);
+}
+
+.show-all-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
