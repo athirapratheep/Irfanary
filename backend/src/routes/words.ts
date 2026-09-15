@@ -125,6 +125,9 @@ wordsRouter.post("/", async (req, res) => {
     .select()
     .single();
 
+  if (error?.code === "23505") {
+    return res.status(409).json({ error: "That word is already in the Irfanary." });
+  }
   if (error) return res.status(500).json({ error: error.message });
   res.status(201).json(data);
 });
@@ -187,6 +190,9 @@ wordsRouter.put("/:id", async (req, res) => {
     .select()
     .single();
 
+  if (error?.code === "23505") {
+    return res.status(409).json({ error: "That word is already in the Irfanary." });
+  }
   if (error) return res.status(500).json({ error: error.message });
   if (!data) return res.status(404).json({ error: "Entry not found." });
   res.json(data);
