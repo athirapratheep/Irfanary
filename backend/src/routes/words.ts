@@ -8,6 +8,10 @@ export const wordsRouter = Router();
 const DEFAULT_PAGE_SIZE = 20;
 const MAX_PAGE_SIZE = 50;
 
+function normalizeWord(word: string): string {
+  return word.trim().toLowerCase();
+}
+
 function parsePaging(req: { query: { limit?: unknown; offset?: unknown } }) {
   const rawLimit = Number(req.query.limit);
   const rawOffset = Number(req.query.offset);
@@ -95,15 +99,25 @@ wordsRouter.post("/", async (req, res) => {
     return res.status(400).json({ error: "Meaning is too long (500 characters max)." });
   }
 
-  const { blended } = blendWord(word);
+  const originalWord = normalizeWord(word);
+  const { blended } = blendWord(originalWord);
   if (!blended) {
     return res.status(400).json({ error: "That word couldn't be blended — try letters only." });
   }
 
+  const { data: existingWord, error: existingError } = await supabase
+    .from("words")
+    .select("id")
+    .eq("original_word", originalWord)
+    .maybeSingle();
+
+  if (existingError) return res.status(500).json({ error: existingError.message });
+  if (existingWord) return res.status(409).json({ error: "That word is already in the Irfanary." });
+
   const { data, error } = await supabase
     .from("words")
     .insert({
-      original_word: word.trim().toLowerCase(),
+      original_word: originalWord,
       blended_word: blended,
       meaning: meaning.trim(),
       submitted_by: typeof submitted_by === "string" && submitted_by.trim() ? submitted_by.trim() : null,
@@ -141,7 +155,18 @@ wordsRouter.put("/:id", async (req, res) => {
     if (!blended) {
       return res.status(400).json({ error: "That word couldn't be blended — try letters only." });
     }
-    updates.original_word = word.trim().toLowerCase();
+    const originalWord = normalizeWord(word);
+    const { data: existingWord, error: existingError } = await supabase
+      .from("words")
+      .select("id")
+      .eq("original_word", originalWord)
+      .neq("id", id)
+      .maybeSingle();
+
+    if (existingError) return res.status(500).json({ error: existingError.message });
+    if (existingWord) return res.status(409).json({ error: "That word is already in the Irfanary." });
+
+    updates.original_word = originalWord;
     updates.blended_word = blended;
   }
 

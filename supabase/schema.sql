@@ -11,7 +11,8 @@ create table if not exists words (
   created_at timestamptz not null default now()
 );
 
-create index if not exists words_original_word_idx on words (lower(original_word));
+drop index if exists words_original_word_idx;
+create unique index if not exists words_original_word_idx on words (lower(original_word));
 create index if not exists words_blended_word_idx on words (lower(blended_word));
 
 -- Row Level Security: the backend talks to Supabase with the service-role
